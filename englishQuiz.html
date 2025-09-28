@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questify | English Quiz</title>
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 2px solid #4a6fa5;
+            margin-bottom: 20px;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            color: #4a6fa5;
+            font-weight: 600;
+        }
+        
+        .breadcrumb {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #4a6fa5;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .add-question-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .add-question-btn:hover {
+            background-color: #2c4d78;
+        }
+        
+        .questions-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .questions-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            padding: 15px 20px;
+            background-color: #4a6fa5;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .question-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            padding: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .question-content {
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .answer-options {
+            margin-left: 20px;
+        }
+        
+        .answer-option {
+            margin: 8px 0;
+            padding: 5px;
+        }
+        
+        .correct-answer {
+            background-color: #e6f7e6;
+            border: 1px solid #3cb371;
+            border-radius: 4px;
+            padding: 8px;
+            font-weight: 500;
+            color: #2e8b57;
+        }
+        
+        .question-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .edit-btn, .delete-btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            height: fit-content;
+        }
+        
+        .edit-btn {
+            background-color: #f0ad4e;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background-color: #ec971f;
+        }
+        
+        .delete-btn {
+            background-color: #d9534f;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .delete-btn:hover {
+            background-color: #c9302c;
+        }
+        
+        .topic-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: 500;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .math-badge {
+            background-color: #ff7675;
+            color: white;
+        }
+        
+        .science-badge {
+            background-color: #74b9ff;
+            color: white;
+        }
+        
+        .history-badge {
+            background-color: #fdcb6e;
+            color: white;
+        }
+        
+        .english-badge {
+            background-color: #55efc4;
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: #4a6fa5;
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .questions-header, .question-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-actions {
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+      
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       
+      object-fit:cover;         
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            
+            <div>
+                <div class="breadcrumb">
+                    <a href="educator_homepage.html">Educator Home</a> &gt; <span>English Quiz</span>
+                </div>
+                <h1 class="page-title">Quiz for <span class="topic-badge english-badge">English</span></h1>
+            </div>
+            <img src="images/logo.png" alt="Questify Logo">
+        </header>
+        
+        <div class="actions">
+            <div>
+                <p>Total questions: <strong>5</strong></p>
+            </div>
+            <a href="add-question.html" class="add-question-btn">
+                <i class="fas fa-plus"></i> Add New Question
+            </a>
+        </div>
+        
+        <div class="questions-container">
+            <div class="questions-header">
+                <div>Question</div>
+                <div>Actions</div>
+            </div>
+            
+            <div class="question-item">
+                <div class="question-content">
+                    <div class="question-text">1. Which of the following is a compound sentence?</div>
+                    <div class="answer-options">
+                        <div class="answer-option">A) She walked to the store.</div>
+                        <div class="answer-option correct-answer">B) She walked to the store, and she bought some milk.</div>
+                        <div class="answer-option">C) Walking to the store to buy milk.</div>
+                        <div class="answer-option">D) After walking to the store.</div>
+                    </div>
+                </div>
+                <div class="question-actions">
+                    <a href="edit-question.html" class="edit-btn">Edit</a>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+            
+            <div class="question-item">
+                <div class="question-content">
+                    <div class="question-text">2. Which word is a synonym for "benevolent"?</div>
+                    <div class="answer-options">
+                        <div class="answer-option">A) Malevolent</div>
+                        <div class="answer-option correct-answer">B) Kind</div>
+                        <div class="answer-option">C) Greedy</div>
+                        <div class="answer-option">D) Selfish</div>
+                    </div>
+                </div>
+                <div class="question-actions">
+                    <a href="edit-question.html" class="edit-btn">Edit</a>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+            
+            <div class="question-item">
+                <div class="question-content">
+                    <div class="question-text">3. Who wrote the play "Romeo and Juliet"?</div>
+                    <div class="answer-options">
+                        <div class="answer-option">A) Charles Dickens</div>
+                        <div class="answer-option">B) Jane Austen</div>
+                        <div class="answer-option correct-answer">C) William Shakespeare</div>
+                        <div class="answer-option">D) George Orwell</div>
+                    </div>
+                </div>
+                <div class="question-actions">
+                    <a href="edit-question.html" class="edit-btn">Edit</a>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+            
+            <div class="question-item">
+                <div class="question-content">
+                    <div class="question-text">4. Which of the following sentences contains a metaphor?</div>
+                    <div class="answer-options">
+                        <div class="answer-option">A) The wind howled like a wolf.</div>
+                        <div class="answer-option correct-answer">B) Her heart is a stone.</div>
+                        <div class="answer-option">C) He is as strong as an ox.</div>
+                        <div class="answer-option">D) The stars twinkled in the night sky.</div>
+                    </div>
+                </div>
+                <div class="question-actions">
+                    <a href="edit-question.html" class="edit-btn">Edit</a>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+            
+            <div class="question-item">
+                <div class="question-content">
+                    <div class="question-text">5. What is the past tense of the verb "to bring"?</div>
+                    <div class="answer-options">
+                        <div class="answer-option">A) Bringed</div>
+                        <div class="answer-option correct-answer">B) Brought</div>
+                        <div class="answer-option">C) Brang</div>
+                        <div class="answer-option">D) Brings</div>
+                    </div>
+                </div>
+                <div class="question-actions">
+                    <a href="edit-question.html" class="edit-btn">Edit</a>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        Question deleted successfully!
+    </div>
+
+  
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <title>Questify - Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+      
+
+    * 
+	{margin:0; 
+	padding:0; 
+	box-sizing:border-box;
+	font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+	
+    body {background-color:#f5f7fa;
+	color:#333;
+	line-height:1.6;}
+	
+    header {display:flex; 
+	justify-content:center;
+	align-items:center; 
+	padding:15px 0;
+	border-bottom:2px solid #4a6fa5;
+	margin-bottom:20px;}
+	
+    header h1 {color:#4a6fa5; font-size:28px; font-weight:700;}
+    .container {max-width:500px; margin:0 auto; padding:20px;}
+    .card {background:white; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); padding:30px;}
+    .card h2 {text-align:center; margin-bottom:20px; color:#4a6fa5; font-size:24px;}
+    input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
+      width:100%; padding:10px; margin:8px 0; border:1px solid #ddd; border-radius:6px; outline:none;
+    }
+	
+    input:focus {border-color:#4a6fa5;}
+	
+    button {
+	width:100%;
+	background-color:#4a6fa5;
+	color:white; 
+	border:none; 
+	padding:12px;
+	border-radius:6px;
+      font-size:16px; 
+	  font-weight:600; 
+	  cursor:pointer;
+	  transition:background 0.3s;}
+	  
+    button:hover {
+	background-color:#2c4d78;
+	}
+    .user-type-selection{
+	display:flex; 
+	gap:1rem; 
+	justify-content:center;
+	margin:1.5rem 0;}
+	
+    .user-type-card {
+	flex:1; 
+	text-align:center; 
+	padding:1rem; 
+	border:2px solid #ccc; 
+	border-radius:10px;
+	}
+    footer {
+	text-align:center; 
+	padding:15px; 
+	margin-top:30px; 
+	border-top:1px solid #ddd; 
+	color:#555; 
+	font-size:14px;}
+   
+
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       
+      object-fit:cover;         
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      color:#4a6fa5;
+      font-size:28px;
+      font-weight:700;
+    }
+  
+      .hidden { display: none; }</style>
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Logo" class="logo">
+    <h1>Questify</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Create an Account</h2>
+
+      
+      <div class="user-type-selection" style="display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 0;">
+        <div class="user-type-card" onclick="selectUserType('learner')" style="flex:1; text-align:center; padding:1rem; border:2px solid #ccc; border-radius:10px; cursor:pointer;">
+          <h3>Learner</h3>
+          <p>I want to take quizzes</p>
+        </div>
+        <div class="user-type-card" onclick="selectUserType('educator')" style="flex:1; text-align:center; padding:1rem; border:2px solid #ccc; border-radius:10px; cursor:pointer;">
+          <h3>Educator</h3>
+          <p>I want to create quizzes</p>
+        </div>
+      </div>
+
+     
+      <form id="learnerForm" class="hidden" action="learnerpage.html">
+        <input type="text" placeholder="First Name" required="">
+        <input type="text" placeholder="Last Name" required="">
+        <input type="email" placeholder="Email" required="">
+        <input type="password" placeholder="Password" required="">
+        <input type="file" accept="image/*">
+        <button type="submit">Sign Up</button>
+      </form>
+
+      
+      <form id="educatorForm" class="hidden" action="educator_homepage.html">
+        <input type="text" placeholder="First Name" required="">
+        <input type="text" placeholder="Last Name" required="">
+        <input type="email" placeholder="Email" required="">
+        <input type="password" placeholder="Password" required="">
+        <input type="file" accept="image/*">
+
+        <p>Select topics:</p>
+        <div class="topics-grid">
+          <label class="topic-card">
+            <input type="checkbox" value="Math">
+            <span>Math</span>
+          </label>
+          <label class="topic-card">
+            <input type="checkbox" value="Science">
+            <span>Science</span>
+          </label>
+          <label class="topic-card">
+            <input type="checkbox" value="History">
+            <span>History</span>
+          </label>
+          <label class="topic-card">
+            <input type="checkbox" value="English">
+            <span>English</span>
+          </label>
+        </div>
+
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Questify. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function selectUserType(type) {
+      document.getElementById("learnerForm").classList.add("hidden");
+      document.getElementById("educatorForm").classList.add("hidden");
+
+      document.querySelectorAll(".user-type-card")
+        .forEach(c => c.style.borderColor = "#ccc");
+
+      if (type === "learner") {
+        document.getElementById("learnerForm").classList.remove("hidden");
+        event.target.closest(".user-type-card").style.borderColor = "#6d28d9";
+      } else if (type === "educator") {
+        document.getElementById("educatorForm").classList.remove("hidden");
+        event.target.closest(".user-type-card").style.borderColor = "#6d28d9";
+      }
+    }
+  </script>
+
+
+</body></html>
+
+
+
+

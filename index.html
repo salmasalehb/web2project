@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Questify - Homepage</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root {
+      --primary: #4a6fa5;
+      --accent: #6d28d9;
+      --danger: #e2293f;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-size: 28px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .card p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+      margin: 6px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #3b5782;
+    }
+    footer {
+      text-align: center;
+      padding: 12px 0;
+      font-size: 0.9rem;
+      color: #555;
+      border-top: 1px solid #ddd;
+      margin-top: auto;
+    }
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:2px solid #4a6fa5;
+      margin-bottom:20px;
+    }
+
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       
+      object-fit:cover;         
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      color:#4a6fa5;
+      font-size:28px;
+      font-weight:700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+       <img src="images/logo.png" alt="Questify Logo">
+    <h1>Questify</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Welcome to Questify</h2>
+      <p>The interactive learning and quiz platform</p>
+      <a href="login.html" class="btn btn-primary">Login</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+      <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+        New user? Sign-up
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Questify. All rights reserved.</p>
+  </footer>
+</body>
+</html>

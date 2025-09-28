@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Quiz</title>
+  
+   <style>
+    body { 
+	font-family: Arial, sans-serif; 
+	background:#f5f7fa; 
+	margin:0; 
+	padding:20px; 
+	color:#333; }
+	
+    .container { 
+	background:#fff; 
+	padding:25px; 
+	border-radius:8px; 
+	max-width:800px; 
+	margin:auto; 
+	box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+  
+    h2 { 
+	text-align:center; 
+	color:#4a6fa5; 
+	margin-bottom:20px; }
+  
+    .quiz-info { 
+	text-align:center; 
+	margin-bottom:20px; }
+	
+    .quiz-info h2 { margin-bottom:8px; }
+	
+    .quiz-info p { 
+	color:#555; 
+	font-size:14px; }
+  
+    .question {
+	margin-bottom:20px; 
+	padding:15px; 
+	border:1px solid #ddd; 
+	border-radius:8px; 
+	background:#fafafa; }
+	
+    .question p { 
+	font-weight:600; 
+	margin-bottom:10px; }
+	
+    .choices label { 
+	display:block; 
+	margin:6px 0; 
+	font-weight:normal; }
+	
+    .choices input { margin-right:8px; }
+  
+    button[type="submit"] { 
+      display:block; 
+      width:100%; 
+      padding:12px; 
+      background:#4a6fa5; 
+      color:white; 
+      border:none; 
+      border-radius:6px; 
+      font-weight:700; 
+      cursor:pointer; 
+      margin-top:15px; 
+    }
+    button[type="submit"]:hover { background:#2c4d78; }
+  
+   
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:2px solid #4a6fa5;
+      margin-bottom:20px;
+    }
+
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       
+      object-fit:cover;         
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    header h1 {
+      color:#4a6fa5;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    
+  </style>
+  
+</head>
+
+<body>
+     <header>
+    <img src="images/logo.png" alt="Questify Logo">
+    <h1>Questify- Take Quiz</h1>
+  </header>
+    <main> 
+      <div class="container">
+          
+          <div class="quiz-info">
+              <div>
+                  <h2>Quiz in Science</h2>
+                  <p><img id="eduPhoto" class="educator-photo" src="" alt="Educator Photo"><br> <strong>By: Dr. Ahmed</strong></p>
+              </div>
+          </div>
+   
+          <form action="quiz_score.html" method="get">
+             
+              <div class="question">
+                  <p>1. Which of the following is NOT a state of matter?</p>
+                  <div class="choices">
+                      <label><input type="radio" name="q1" value="a">A- Solid</label>
+                      <label><input type="radio" name="q1" value="b">B- Liquid</label>
+                      <label><input type="radio" name="q1" value="c">C- Gas</label>
+                      <label><input type="radio" name="q1" value="d">D- Energy</label>
+                  </div>
+              </div>
+   
+              
+              <div class="question">
+                  <p>2. where does this animal live? <img src="peng.jpg" alt="q2" style="max-width:150px; display:block; margin-top:10px;"></p>
+                  <div class="choices">
+                      <label><input type="radio" name="q2" value="a">A- Desert </label>
+                      <label><input type="radio" name="q2" value="b">B- Ocean</label>
+                      <label><input type="radio" name="q2" value="c">C- Forest</label>
+                      <label><input type="radio" name="q2" value="d">D- Arctic</label>
+                  </div>
+              </div>
+   
+              
+              <div class="question">
+                  <p>3. What is the chemical symbol for gold?</p>
+                  <div class="choices">
+                      <label><input type="radio" name="q3" value="a">A- Ag</label>
+                      <label><input type="radio" name="q3" value="b">B- Fe</label>
+                      <label><input type="radio" name="q3" value="c">C- Au</label>
+                      <label><input type="radio" name="q3" value="d">D- Go</label>
+                  </div>
+              </div>
+   
+              
+              <div class="question">
+                  <p>4. Which planet is known as the Red Planet?</p>
+                  <div class="choices">
+                      <label><input type="radio" name="q4" value="a">A- Venus</label>
+                      <label><input type="radio" name="q4" value="b">B- Mars</label>
+                      <label><input type="radio" name="q4" value="c">C- Jupiter</label>
+                      <label><input type="radio" name="q4" value="d">D- Saturn</label>
+                  </div>
+              </div>
+             
+              <div class="question">
+                  <p>5. What is the largest organ in the human body?</p>
+                  <div class="choices">
+                      <label><input type="radio" name="q5" value="a">A- Liver</label>
+                      <label><input type="radio" name="q5" value="b">B- Brain</label>
+                      <label><input type="radio" name="q5" value="c">B- Heart</label>
+                      <label><input type="radio" name="q5" value="d">B- Skin</label>
+                  </div>
+              </div>
+   
+              
+              <button type="submit">Submit Quiz</button>
+          </form>
+      </div>
+   </main> 
+
+</body>
+</html>

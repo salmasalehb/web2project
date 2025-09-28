@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learner Homepage - Questify</title>
+  <style>
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+   
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2, h3 {
+      color: #4a6fa5;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+      border-collapse: collapse;
+      padding: 10px;
+      text-align: left;
+    }
+    table {
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+    .profile-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .highlight {
+      font-weight: bold;
+      color: green;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #4a6fa5;
+      color: white;
+      margin-top: 2rem;
+    }
+    button {
+      background-color: #4a6fa5;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #4a6fa5;
+    }
+    
+
+   header {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:2px solid #4a6fa5;
+      margin-bottom:20px;
+    }
+    header h1 {
+      color:#4a6fa5;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       /* زوايا ناعمة */
+      object-fit:cover;         /* يحافظ على أبعاد الصورة */
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Questify Logo">
+    <h1>Questify </h1>
+    <p><a href="index.html">Log Out</a></p>
+  </header>
+     <h2>Welcome, Jolin!</h2>
+  <div class="container">
+    <section>
+      <h3>Your Information</h3>
+      <p><strong>First Name:</strong>Jolin</p>
+      <p><strong>Last Name:</strong> Lopiz</span></p>
+      <p><strong>Email:</strong> Jlopiz@gmail.com</span></p>
+	   <img src="images/girlchild.png" class="profile-img" alt="Profile Image">
+	  
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Available Quizzes</h3>
+      <label for="topicFilter">Filter by Topic:</label>
+      <select id="topicFilter">
+        <option>All Topics</option>
+        <option>Math</option>
+        <option>Science</option>
+        <option>English</option>
+		<option>History</option>
+      </select>
+      <button>Filter</button>
+
+      <table>
+        <tr>
+          <th>Topic</th>
+          <th>Educator</th>
+          <th>Questions</th>
+          <th>Take Quiz</th>
+        </tr>
+        <tr>
+          <td>Science</td>
+          <td>
+            <img src="images\teacher1.png" class="profile-img" alt="Educator">
+            <span>Mr. Ahmed</span>
+          </td>
+          <td>5</td>
+          <td><a href="TakeQuiz.html">Take Quiz</a></td>
+        </tr>
+        <tr>
+          <td>English</td>
+          <td>
+            <img src="images\teacher2.png" class="profile-img" alt="Educator">
+            <span>Ms. Fatimah</span>
+          </td>
+          <td>0</td>
+          <td></td>
+        </tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Your Recommended Questions</h3>
+      <p><a href="recommendaquestion.html">Recommend a new question</a></p>
+      <table>
+        <tr>
+          <th>Topic</th>
+          <th>Educator</th>
+          <th>Question</th>
+          <th>Status</th>
+          <th>Comment</th>
+        </tr>
+        <tr>
+          <td>Science</td>
+          <td>
+            <img src="images/teacher3.png" class="profile-img" alt="Educator">
+            <span>Dr. Noor</span>
+          </td>
+          <td>
+            <p><strong>Q:</strong> how much oxygen is in the air?</p>
+            <ul>
+              <li>70%</li>
+              <li class="highlight">21%</li>
+              <li>10%</li>
+              <li>90%</li>
+            </ul>
+          </td>
+          <td>Approved</td>
+          <td>Great job!</td>
+        </tr>
+        <tr>
+          <td>Math</td>
+          <td>
+            <img src="images/teacher1.png" class="profile-img" alt="Educator">
+            <span>Mr. Ahmed</span>
+          </td>
+          <td>
+            <p><strong>Q:</strong> what is the square root of 169?</p>
+            <ul>
+              <li>8</li>
+              <li>11</li>
+              <li class="highlight">13</li>
+              <li>12</li>
+            </ul>
+          </td>
+          <td>Pending</td>
+          <td></td>
+        </tr>
+      </table>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Questify. All rights reserved.</p>
+  </footer>
+
+  
+</body>
+</html>

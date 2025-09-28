@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommend a question</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+   
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4a6fa5;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    label {
+      font-weight: bold;
+    }
+    input[type="text"], select, textarea, input[type="file"] {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background-color: #4a6fa5;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #3b5883;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #4a6fa5;
+      color: white;
+      margin-top: 2rem;
+    }
+     header {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:2px solid #4a6fa5;
+      margin-bottom:20px;
+    }
+    header h1 {
+      color:#4a6fa5;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    header img {
+      width:90px;
+      height:90px;
+      border-radius:12px;       /* زوايا ناعمة */
+      object-fit:cover;         /* يحافظ على أبعاد الصورة */
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    header img:hover {
+      transform:scale(1.1) rotate(-3deg);
+      box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <img src="images/logo.png" alt="Questify Logo">
+    <h1>Questify</h1>
+    <p><a href="index.html">Log Out</a></p>
+  </header>
+
+  <div class="container">
+    <h2>Recommend a new question</h2>
+    <form onsubmit="handleSubmit(event)">
+      <label for="topic">Select Topic:</label>
+      <select id="topic" name="topic" required>
+        <option value="">Select Topic</option>
+        <option value="Math">Math</option>
+        <option value="Science">Science</option>
+        <option value="History">History</option>
+
+      </select>
+
+      <label for="educator">Select Educator:</label>
+      <select id="educator" name="educator" required>
+        <option value="">-- Select Educator --</option>
+        <option value="Mr. Ahmed">Mr. Ahmed</option>
+        <option value="Ms. Fatimah">Ms. Fatimah</option>
+        <option value="Dr. Noor">Dr. Noor</option>
+      </select>
+
+      <label for="question">Question Text:</label>
+      <textarea id="question" name="question" rows="3" required></textarea>
+
+      <label>Answer choices:</label>
+      <input type="text" name="choice1" placeholder="Choice 1" required>
+      <input type="text" name="choice2" placeholder="Choice 2" required>
+      <input type="text" name="choice3" placeholder="Choice 3" required>
+      <input type="text" name="choice4" placeholder="Choice 4" required>
+
+      <label for="correct">Correct answer is:</label>
+      <select id="correct" name="correct" required>
+        <option value="">Select the correct choice </option>
+        <option value="1">Choice 1</option>
+        <option value="2">Choice 2</option>
+        <option value="3">Choice 3</option>
+        <option value="4">Choice 4</option>
+      </select>
+
+      <label for="figure">Upload an optional figure for your question:</label>
+      <input type="file" name="figure" accept="image/*">
+
+      <button type="submit">Submit Recommendation</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 Questify. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault(); 
+      alert("Your question has been submitted!");
+      window.location.href = "learnerpage.html";
+    }
+  </script>
+</body>
+</html>
